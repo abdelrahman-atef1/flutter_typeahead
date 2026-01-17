@@ -1,5 +1,5 @@
 name: flutter_typeahead
-version: 5.2.0
+version: 5.3.0
 
 platforms:
   android:
@@ -18,7 +18,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_keyboard_visibility: ^6.0.0
+  keyboard_detection: ^0.8.1
   pointer_interceptor: ^0.10.0
 
 dev_dependencies:

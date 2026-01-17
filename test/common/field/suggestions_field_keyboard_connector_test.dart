@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_typeahead/src/common/base/suggestions_controller.dart';
 import 'package:flutter_typeahead/src/common/field/suggestions_field_keyboard_connector.dart';
 
@@ -20,7 +19,9 @@ void main() {
 
     testWidgets('closes suggestions box when keyboard is hidden',
         (WidgetTester tester) async {
-      KeyboardVisibilityTesting.setVisibilityForTesting(true);
+      // Reset viewInsets before test
+      tester.view.resetViewInsets();
+      
       controller.open();
 
       await tester.pumpWidget(
@@ -35,17 +36,32 @@ void main() {
         ),
       );
 
-      KeyboardVisibilityTesting.setVisibilityForTesting(false);
+      await tester.pumpAndSettle();
 
-      await tester.pump();
+      // Simulate keyboard visible
+      tester.view.viewInsets = const FakeViewPadding(bottom: 200.0);
+      await tester.pumpAndSettle();
+
+      // Simulate keyboard hidden
+      tester.view.resetViewInsets();
+      await tester.pumpAndSettle();
 
       expect(controller.isOpen, isFalse);
+      
+      // Dispose widget tree to clean up timers
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+      
+      // Reset viewInsets after test
+      tester.view.resetViewInsets();
     });
 
     testWidgets(
-        'does not close suggestions box when keyboard is hidden and hideOnUnfocus is false',
+        'does not close suggestions box when keyboard is hidden and hideWithKeyboard is false',
         (WidgetTester tester) async {
-      KeyboardVisibilityTesting.setVisibilityForTesting(true);
+      // Reset viewInsets before test
+      tester.view.resetViewInsets();
+      
       controller.open();
 
       await tester.pumpWidget(
@@ -60,11 +76,24 @@ void main() {
         ),
       );
 
-      KeyboardVisibilityTesting.setVisibilityForTesting(false);
+      await tester.pumpAndSettle();
 
-      await tester.pump();
+      // Simulate keyboard visible
+      tester.view.viewInsets = const FakeViewPadding(bottom: 200.0);
+      await tester.pumpAndSettle();
+
+      // Simulate keyboard hidden
+      tester.view.resetViewInsets();
+      await tester.pumpAndSettle();
 
       expect(controller.isOpen, isTrue);
+      
+      // Dispose widget tree to clean up timers
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+      
+      // Reset viewInsets after test
+      tester.view.resetViewInsets();
     });
   });
 }
