@@ -525,7 +525,7 @@ class TypeAheadField<T> extends StatefulWidget {
     required this.suggestionsCallback,
     required this.itemBuilder,
     required this.onSuggestionSelected,
-    this.textFieldConfiguration = const TextFieldConfiguration(),
+    this.textFieldConfiguration = const TextFieldConfiguration(focusNode: this.),
     this.suggestionsBoxDecoration = const SuggestionsBoxDecoration(),
     this.debounceDuration = const Duration(milliseconds: 300),
     this.suggestionsBoxController,
